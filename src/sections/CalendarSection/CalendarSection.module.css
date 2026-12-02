@@ -1,0 +1,199 @@
+/* src/sections/CalendarSection/CalendarSection.module.css */
+
+.section {
+  position: relative;
+  width: 100%;
+  padding: 90px 20px 80px;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--color-bg); /* Fallback if no image is provided */
+}
+
+/* Blurred background photo layer */
+.backdrop {
+  position: absolute;
+  inset: -24px; /* Prevents blurred edge fade */
+  background-image: var(--calendar-bg);
+  background-size: cover;
+  background-position: center;
+  filter: blur(14px);
+  transform: scale(1.06);
+  z-index: 0;
+}
+
+/* Soft light overlay to keep the blurred photo subtle */
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(251, 247, 244, 0.76);
+  z-index: 1;
+}
+
+.container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 640px;
+  text-align: center;
+}
+
+/* Month Title (e.g., Օգոստոս) */
+.monthTitle {
+  margin: 0 0 44px !important;
+  color: var(--color-primary-dark) !important;
+  font-family: var(--font-script, "Vrdznagir", "ArmCoronet", cursive) !important;
+  font-size: 42px !important;
+  font-weight: 400 !important;
+  font-style: italic;
+  line-height: 1.2 !important;
+  letter-spacing: 0.02em;
+}
+
+.monthTitleEn {
+  font-family: var(--font-names) !important;
+  font-size: 50px !important;
+  font-style: normal;
+  letter-spacing: 0;
+}
+
+/* 7 equal columns for days of the week */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  row-gap: 34px;
+  align-items: center;
+  justify-items: center;
+}
+
+.weekdayCell {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.weekdayText {
+  color: var(--color-muted) !important;
+  font-family: var(--font-sans, "Noto Sans Armenian", sans-serif);
+  font-size: 17px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+.dayCell {
+  position: relative;
+  width: 68px;
+  height: 64px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.dayNumber {
+  position: relative;
+  z-index: 2;
+  color: rgba(58, 47, 51, 0.55) !important;
+  font-family: var(--font-sans, "Noto Sans Armenian", sans-serif);
+  font-size: 24px;
+  font-weight: 300;
+  line-height: 1;
+}
+
+.activeDayNumber {
+  color: var(--color-primary) !important;
+  font-weight: 600;
+  transform: translateY(-2px); /* Optical centering inside the heart */
+}
+
+.heartSvg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--color-primary);
+  opacity: 0.85;
+  pointer-events: none;
+  z-index: 1;
+  transform-origin: center center;
+  animation: heartbeat 1.8s ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  14% {
+    transform: scale(1.18);
+  }
+  28% {
+    transform: scale(1);
+  }
+  42% {
+    transform: scale(1.12);
+  }
+  56% {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heartSvg {
+    animation: none;
+  }
+}
+
+/* Decorative swash underneath */
+.flourishWrapper {
+  margin-top: 48px;
+  display: flex;
+  justify-content: center;
+}
+
+.flourishSvg {
+  width: 150px;
+  height: auto;
+  color: var(--color-accent);
+}
+
+/* Mobile responsiveness */
+@media (max-width: 576px) {
+  .section {
+    padding: 64px 12px 56px;
+  }
+
+  .monthTitle {
+    font-size: 34px !important;
+    margin-bottom: 32px !important;
+  }
+
+  .monthTitleEn {
+    font-size: 38px !important;
+  }
+
+  .grid {
+    row-gap: 22px;
+  }
+
+  .weekdayText {
+    font-size: 13px;
+  }
+
+  .dayCell {
+    width: 46px;
+    height: 44px;
+  }
+
+  .dayNumber {
+    font-size: 18px;
+  }
+
+  .flourishWrapper {
+    margin-top: 34px;
+  }
+
+  .flourishSvg {
+    width: 120px;
+  }
+}

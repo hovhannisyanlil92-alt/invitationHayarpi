@@ -1,0 +1,6 @@
+export { default as heartIcon } from './heart.svg'
+export { default as churchIcon } from './church-saghmosavank.png'
+export { default as restaurantIcon } from './reception-afina.png'
+export { default as calendarIcon } from './calendar.svg'
+export { default as locationIcon } from './location.svg'
+export { default as musicIcon } from './music.svg'

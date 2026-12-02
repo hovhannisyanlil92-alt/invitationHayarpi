@@ -1,0 +1,116 @@
+.section {
+  padding: var(--space-6) var(--space-2);
+  background: var(--color-bg);
+  text-align: center;
+}
+
+.inner {
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+.title {
+  font-size: var(--fs-2xl);
+  margin-bottom: var(--space-1);
+}
+
+.description {
+  color: var(--color-muted);
+  margin-bottom: var(--space-5);
+}
+
+.form {
+  text-align: left;
+}
+
+/* No labels in this layout; every field is separated by its wrapper. */
+.form :global(.ant-form-item) {
+  margin-bottom: 0;
+}
+
+.form :global(.ant-form-item-explain) {
+  padding-top: 6px;
+  font-size: var(--fs-sm);
+}
+
+.field {
+  margin-bottom: 2.25rem;
+}
+
+.radioGroup {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.radioGroup :global(.ant-radio-wrapper) {
+  color: var(--color-text);
+  font-size: 1rem;
+}
+
+.form :global(.ant-input),
+.form :global(.ant-input-number),
+.form :global(.ant-input-number-input) {
+  background: transparent;
+}
+
+.form :global(.ant-input) {
+  height: 56px;
+  padding-left: 0;
+  padding-right: 0;
+  font-size: 1rem;
+}
+
+.form :global(.ant-input-number) {
+  width: 100%;
+}
+
+.form :global(.ant-input-number-input) {
+  height: 56px;
+  padding-left: 0;
+  padding-right: 0;
+  font-size: 1rem;
+}
+
+.form :global(.ant-input:focus),
+.form :global(.ant-input-focused),
+.form :global(.ant-input-number-focused) {
+  border-bottom-color: var(--color-primary) !important;
+  box-shadow: none !important;
+}
+
+.number {
+  width: 100%;
+}
+
+.submitWrap {
+  margin-top: 30px;
+  text-align: center;
+}
+
+.submit {
+  height: 56px;
+  padding: 0 45px;
+  color: var(--color-primary) !important;
+  background: transparent !important;
+  border: 1px solid var(--color-primary) !important;
+  border-radius: 999px !important;
+  box-shadow: none !important;
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.submit:hover,
+.submit:focus-visible {
+  color: #fff !important;
+  background: var(--color-primary) !important;
+  border-color: var(--color-primary) !important;
+}
+
+@media (max-width: 576px) {
+  .submit {
+    width: 100%;
+    padding: 0 24px;
+  }
+}

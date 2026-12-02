@@ -1,0 +1,76 @@
+/* Գույներ, տառաչափեր, տառատեսակներ և այլ դիզայն-փոփոխականներ */
+
+@font-face {
+  font-family: 'Great Vibes';
+  src: url('../assets/fonts/GreatVibes-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Հայերեն գեղագրական տառատեսակ՝ վերնագրերի համար */
+@font-face {
+  font-family: 'Vrdznagir';
+  src: url('../assets/fonts/Vrdznagir.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Գույներ */
+  --color-bg: #fbf7f4;
+  --color-surface: #ffffff;
+  --color-text: #3a2f33;
+  --color-muted: #8b7a80;
+  --color-primary: #8d2f45;
+  --color-primary-dark: #642033;
+  --color-accent: #c9a66b;
+  --color-border: rgba(141, 47, 69, 0.16);
+
+  /* Տառատեսակներ.
+     Տեղային հայկական տառատեսակները դրեք src/assets/fonts/ պանակում
+     և ապակոմենտավորեք հետևյալ @font-face-ները։ */
+  /* @font-face {
+    font-family: 'Armenian Display';
+    src: url('../assets/fonts/YourDisplayFont.woff2') format('woff2');
+    font-display: swap;
+  } */
+  /* @font-face {
+    font-family: 'Armenian Text';
+    src: url('../assets/fonts/YourTextFont.woff2') format('woff2');
+    font-display: swap;
+  } */
+  --font-display: 'Armenian Display', 'Noto Serif Armenian', Georgia, serif;
+  --font-body: 'Armenian Text', 'Noto Sans Armenian', system-ui, sans-serif;
+  --font-names: 'Great Vibes', 'Brush Script MT', cursive;
+  --font-script-hy: 'Vrdznagir', 'Noto Serif Armenian', Georgia, serif;
+  /* Ալիասներ՝ CalendarSection-ի ոճերի համար */
+  --font-script: var(--font-script-hy);
+  --font-sans: var(--font-body);
+
+  /* Տառաչափեր */
+  --fs-xs: 0.78rem;
+  --fs-sm: 0.9rem;
+  --fs-base: 1rem;
+  --fs-lg: 1.25rem;
+  --fs-xl: 1.75rem;
+  --fs-2xl: 2.5rem;
+  --fs-3xl: clamp(2.75rem, 7vw, 5rem);
+
+  /* Հեռավորություններ */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+  --space-5: 3rem;
+  --space-6: 5rem;
+
+  /* Այլ */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 24px;
+  --shadow-soft: 0 18px 45px rgba(65, 30, 40, 0.09);
+  --max-width: 1120px;
+  --transition: 0.3s ease;
+}
