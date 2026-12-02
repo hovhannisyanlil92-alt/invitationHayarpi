@@ -67,7 +67,6 @@ function PlaceCard({ icon, data, mapButton, iconClassName = '' }) {
 export default function EventDetailsSection() {
   const { text } = useLanguage()
   const event = text.event
-  const hero = text.hero
 
   return (
     <section id="details" className={styles.section}>
