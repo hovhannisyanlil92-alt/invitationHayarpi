@@ -1,6 +1,6 @@
 .footer {
   position: relative;
-  padding: 20rem var(--space-2);
+  padding: 16rem var(--space-2);
   color: #fff;
   text-align: center;
   background-color: var(--color-primary-dark);
@@ -12,7 +12,7 @@
 
 .flourishWrap {
   position: absolute;
-  top: 14%;
+  top: 15%;
   left: 0;
   right: 0;
   display: flex;
@@ -21,7 +21,7 @@
 }
 
 .flourish {
-  width: clamp(360px, 70vw, 560px);
+  width: clamp(360px, 50vw, 560px);
   height: auto;
   margin: 0;
   transform-origin: center;
@@ -50,7 +50,6 @@
   color: #fff;
   font-family: var(--font-script-hy);
   font-weight: 100;
-  font-size: clamp(1.5rem, 3.4vw, 2.125rem);
 }
 
 .titleEn {

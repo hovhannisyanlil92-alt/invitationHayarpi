@@ -102,7 +102,7 @@ export const inviteTexts = {
       attendingLabel: 'Կմասնակցե՞ք',
       attendingYes: 'Այո, կգամ',
       attendingNo: 'Ոչ, չեմ կարող',
-      sideLabel: 'Ում կողմից եք',
+      sideLabel: 'Ու՞մ կողմից եք',
       brideSide: 'Հարսի կողմ',
       groomSide: 'Փեսայի կողմ',
       sideRequired: 'Խնդրում ենք նշել, թե ում կողմից եք',
@@ -114,7 +114,7 @@ export const inviteTexts = {
       errorMessage: 'Չհաջողվեց ուղարկել։ Խնդրում ենք կրկին փորձել։',
     },
     footer: {
-      title: 'Սիրով սպասում ենք Ձեզ',
+      title: 'Ձեր ներկայությունը կարևոր է մեզ համար',
     },
     music: {
       play: 'Միացնել երաժշտությունը',
