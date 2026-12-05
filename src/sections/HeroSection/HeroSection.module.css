@@ -8,7 +8,7 @@
   color: #fff;
   background-color: var(--color-primary-dark);
   /* Նկարը դրեք public/images/hero-bg.jpg. Բացակայելու դեպքում երևում է գրադիենտը։ */
-  background-image: linear-gradient(180deg, rgba(45, 16, 25, 0.16), rgba(45, 16, 25, 0.36)),
+  background-image: linear-gradient(180deg, rgba(45, 16, 25, 0.1), rgba(45, 16, 25, 0.10)),
     url('/images/hero-bg.jpg');
   background-size: cover;
   background-position: center 70%;
