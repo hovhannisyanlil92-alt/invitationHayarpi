@@ -24,7 +24,12 @@
   margin-bottom: var(--space-4);
   background-color: var(--color-primary-dark);
   /* Նկարը դրեք public/images/venue.jpg */
-  background-image: linear-gradient(180deg, transparent 40%, rgba(45, 16, 25, 0.6)),
+  background-image: linear-gradient(
+      180deg,
+      rgba(45, 16, 25, 0.12) 0%,
+      rgba(45, 16, 25, 0.24) 45%,
+      rgba(45, 16, 25, 0.6) 100%
+    ),
     url('/images/venue.png');
   background-size: cover;
   background-position: center 38%;
@@ -77,6 +82,13 @@
   margin-bottom: 6px;
 }
 
+:global(:lang(en)) .placeTitle {
+  font-family: var(--font-names);
+  font-size: clamp(2.25rem, 5vw, 3rem);
+  letter-spacing: 0;
+  line-height: 1.25;
+}
+
 .placeTime {
   color: var(--color-primary);
   font-family: var(--font-script-hy);
@@ -90,6 +102,13 @@
   font-family: var(--font-script-hy);
   font-size: var(--fs-xl);
   font-weight: 400;
+}
+
+:global(:lang(en)) .placeName {
+  font-family: var(--font-names);
+  font-size: clamp(2rem, 4.5vw, 2.75rem);
+  letter-spacing: 0;
+  line-height: 1.25;
 }
 
 .placeAddress {

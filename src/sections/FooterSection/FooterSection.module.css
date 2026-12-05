@@ -30,6 +30,10 @@
 }
 
 @media (max-width: 1200px) {
+  .flourishWrap {
+    top: 11%;
+  }
+
   .flourish {
     width: clamp(300px, 55vw, 440px);
   }
