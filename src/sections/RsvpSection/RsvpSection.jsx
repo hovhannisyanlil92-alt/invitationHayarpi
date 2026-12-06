@@ -42,12 +42,12 @@ export default function RsvpSection() {
           onFinish={onFinish}
           className={styles.form}
         >
-          <Reveal className={styles.field} delay={60}>
+          <Reveal className={`${styles.field} ${styles.sideField}`} delay={60}>
             <Form.Item
               name="side"
               rules={[{ required: true, message: rsvp.sideRequired }]}
             >
-              <Radio.Group className={styles.radioGroup}>
+              <Radio.Group className={`${styles.radioGroup} ${styles.sideGroup}`}>
                 <Radio value="bride">{rsvp.brideSide}</Radio>
                 <Radio value="groom">{rsvp.groomSide}</Radio>
               </Radio.Group>

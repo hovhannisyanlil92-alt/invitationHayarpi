@@ -1,11 +1,11 @@
 .section {
-  padding: var(--space-6) var(--space-2);
+  padding: var(--space-4) var(--space-2);
   background: var(--color-bg);
   text-align: center;
 }
 
 .inner {
-  max-width: 620px;
+  max-width: 600px;
   margin: 0 auto;
 }
 
@@ -16,7 +16,7 @@
 
 .description {
   color: var(--color-muted);
-  margin-bottom: var(--space-5);
+  margin-bottom: var(--space-3);
 }
 
 .form {
@@ -34,7 +34,11 @@
 }
 
 .field {
-  margin-bottom: 2.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.sideField {
+  margin-bottom: 0.75rem;
 }
 
 .radioGroup {
@@ -42,6 +46,10 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 10px;
+}
+
+.sideGroup {
+  gap: 2px;
 }
 
 .radioGroup :global(.ant-radio-wrapper) {
