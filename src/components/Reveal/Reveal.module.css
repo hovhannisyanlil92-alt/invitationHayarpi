@@ -39,10 +39,14 @@
 
 .words {
   text-wrap: balance;
+  overflow: visible;
 }
 
 .word {
   display: inline-block;
+  overflow: visible;
+  padding: 0.15em 0.12em;
+  margin: -0.15em -0.12em;
   opacity: 0;
   transform: translate3d(0, 0.65em, 0);
   filter: blur(3px);
