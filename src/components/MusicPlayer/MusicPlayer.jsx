@@ -11,6 +11,7 @@ export default function MusicPlayer() {
   const { text } = useLanguage()
   const music = text.music
   const audioRef = useRef(null)
+  const userPausedRef = useRef(false)
   const [playing, setPlaying] = useState(false)
 
   const toggleAudio = async () => {
@@ -18,12 +19,14 @@ export default function MusicPlayer() {
     if (!audio) return
 
     if (playing) {
+      userPausedRef.current = true
       audio.pause()
       setPlaying(false)
       return
     }
 
     try {
+      userPausedRef.current = false
       if (audio.currentTime < MUSIC_START_SECONDS) {
         audio.currentTime = MUSIC_START_SECONDS
       }
@@ -49,6 +52,54 @@ export default function MusicPlayer() {
 
     audio.addEventListener('ended', handleEnded)
     return () => audio.removeEventListener('ended', handleEnded)
+  }, [])
+
+  // Կայքը բացելիս 1 վայրկյան հետո փորձել միացնել; scroll-ի ժամանակ էլ միացնել։
+  useEffect(() => {
+    const audio = audioRef.current
+    if (!audio) return
+
+    let cancelled = false
+
+    const removeScrollTrigger = () => {
+      window.removeEventListener('scroll', handleScroll)
+      window.removeEventListener('wheel', handleScroll)
+      window.removeEventListener('touchmove', handleScroll)
+    }
+
+    const startPlayback = async () => {
+      if (cancelled || userPausedRef.current || !audio.paused) return
+      if (audio.currentTime < MUSIC_START_SECONDS) {
+        audio.currentTime = MUSIC_START_SECONDS
+      }
+      await audio.play()
+      if (!cancelled && !userPausedRef.current) {
+        setPlaying(true)
+        removeScrollTrigger()
+      }
+    }
+
+    const handleScroll = () => {
+      startPlayback().catch(() => {})
+    }
+
+    // Scroll սկսելիս միացնել (եթե օգտատերը դեռ չի pause արել)։
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    window.addEventListener('wheel', handleScroll, { passive: true })
+    window.addEventListener('touchmove', handleScroll, { passive: true })
+
+    const timer = setTimeout(() => {
+      startPlayback().catch((error) => {
+        // Բրաուզերը կարող է արգելել autoplay-ը մինչև առաջին user gesture-ը։
+        console.error('Audio playback failed:', error)
+      })
+    }, 1000)
+
+    return () => {
+      cancelled = true
+      clearTimeout(timer)
+      removeScrollTrigger()
+    }
   }, [])
 
   return (

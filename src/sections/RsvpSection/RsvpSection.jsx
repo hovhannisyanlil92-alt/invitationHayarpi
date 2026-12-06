@@ -6,7 +6,7 @@ import { sendRsvp } from './rsvpService'
 import styles from './RsvpSection.module.css'
 
 export default function RsvpSection() {
-  const { language, text } = useLanguage()
+  const { text } = useLanguage()
   const rsvp = text.rsvp
   const [form] = Form.useForm()
   const [submitting, setSubmitting] = useState(false)
@@ -15,11 +15,12 @@ export default function RsvpSection() {
   const onFinish = async (values) => {
     setSubmitting(true)
     try {
-      await sendRsvp(values, language)
+      await sendRsvp(values)
       message.success(rsvp.successMessage)
       form.resetFields()
-    } catch {
-      message.error(rsvp.errorMessage)
+    } catch (error) {
+      console.error('RSVP submit failed:', error)
+      message.error(error?.message || rsvp.errorMessage)
     } finally {
       setSubmitting(false)
     }

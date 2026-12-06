@@ -50,6 +50,10 @@ export const inviteTexts = {
         'Սիրելի հարազատներ,',
         'Սրտանց հրավիրում ենք Ձեզ մեզ հետ միասին տոնելու մեր կյանքի ամենակարևոր և գեղեցիկ օրը՝ մեր հարսանիքը։',
       ],
+      highlight: {
+        label: ' ',
+        date: '1 Ապրիլի, 2027',
+      },
     },
     calendar: {
       monthName: 'Ապրիլ',
@@ -127,11 +131,15 @@ export const inviteTexts = {
       scrollHint: 'WEDDING INVITATION',
     },
     greeting: {
-      title: 'We are getting married',
+      title: 'We are getting married!',
       paragraphs: [
         'Dear family and friends,',
-        'With all our hearts, we invite you to join us in celebrating the most important and beautiful day of our lives — our wedding.',
+        'The most beautiful moments in life are those shared with the people we love. We invite you to be part of ours as we celebrate our wedding.',
       ],
+      highlight: {
+        label: 'A Day to Remember',
+        date: '1 April 2027',
+      },
     },
     calendar: {
       monthName: 'April',
@@ -141,7 +149,7 @@ export const inviteTexts = {
       backgroundImage: '/images/calendar-bg.jpg',
     },
     countdown: {
-      title: 'Until our day',
+      title: 'Until our big day',
       units: {
         days: 'Days',
         hours: 'Hours',
@@ -151,7 +159,7 @@ export const inviteTexts = {
       finished: 'Our day has arrived. Thank you for being with us ♥',
     },
     event: {
-      title: 'Event Schedule',
+      title: 'The Festivities',
       schedule: [
         { time: '14:00', title: 'Wedding Ceremony', note: 'Church' },
         { time: '17:00', title: 'Reception', note: 'Dinner, music and dancing' },
@@ -160,20 +168,20 @@ export const inviteTexts = {
         title: 'Wedding Ceremony',
         time: '14:00',
         place: 'Saghmosavank',
-        address: 'Aragatsotn Province',
+        address: 'Aragatsotn Province, Armenia',
         ...ceremonyMap,
       },
       reception: {
-        title: 'Reception',
+        title: 'Wedding Reception',
         time: '17:00',
         place: 'Afina by Palladium',
         address: 'Tevosyan Street, 117/5',
         ...receptionMap,
       },
-      mapButton: 'Open map',
+      mapButton: 'Get Directions',
     },
     rsvp: {
-      title: 'Confirm your attendance',
+      title: 'Your Presence',
       description: 'Please reply before the wedding day.',
       nameLabel: 'Your full name',
       namePlaceholder: 'e.g. Ani Hovhannisyan',
@@ -187,15 +195,15 @@ export const inviteTexts = {
       brideSide: "Bride's side",
       groomSide: "Groom's side",
       sideRequired: 'Please select whose side you are from',
-      guestsLabel: 'Number of guests',
-      noteLabel: 'Comment',
+      guestsLabel: 'Number of guests (including yourself)',
+      noteLabel: 'A message for the couple',
       notePlaceholder: 'If there is anything we should know...',
       submitLabel: 'Send response',
       successMessage: 'Thank you! Your response has been sent.',
       errorMessage: 'Could not send. Please try again.',
     },
     footer: {
-      title: 'We look forward to seeing you',
+      title: 'We can’t wait to celebrate with you!',
     },
     music: {
       play: 'Play music',

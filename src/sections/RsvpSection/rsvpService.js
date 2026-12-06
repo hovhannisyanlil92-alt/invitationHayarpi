@@ -1,3 +1,5 @@
+import axios from 'axios'
+
 /**
  * RSVP-ի պատասխանն ուղարկում է Telegram-ի տվյալ կողմի բոտին։
  *
@@ -37,47 +39,31 @@ function escapeHtml(value) {
     .replace(/>/g, '&gt;')
 }
 
-function buildMessage(values, side, language) {
-  const isEnglish = language === 'en'
+function buildMessage(values, side) {
   const attending = values.attending === true || values.attending === 'true'
 
   const lines = [
-    `<b>${isEnglish ? 'New RSVP — David & Hayarpi' : 'Նոր RSVP — Դավիթ & Հայարփի'}</b>`,
+    '<b>New RSVP — David & Hayarpi</b>',
     '',
-    `<b>${isEnglish ? 'Side' : 'Կողմ'}:</b> ${
-      side === 'bride'
-        ? isEnglish
-          ? "Bride's side"
-          : 'Հարսի կողմ'
-        : isEnglish
-          ? "Groom's side"
-          : 'Փեսայի կողմ'
-    }`,
-    `<b>${isEnglish ? 'Name' : 'Անուն'}:</b> ${escapeHtml(values.name)}`,
-    `<b>${isEnglish ? 'Attending' : 'Մասնակցում'}:</b> ${
-      attending ? (isEnglish ? 'Yes' : 'Այո') : isEnglish ? 'No' : 'Ոչ'
-    }`,
+    `<b>Side:</b> ${side === 'bride' ? "Bride's side" : "Groom's side"}`,
+    `<b>Name:</b> ${escapeHtml(values.name)}`,
+    `<b>Attending:</b> ${attending ? 'Yes' : 'No'}`,
   ]
 
   if (attending) {
-    lines.push(
-      `<b>${isEnglish ? 'Guests' : 'Հյուրեր'}:</b> ${escapeHtml(values.guests ?? 0)}`,
-    )
+    lines.push(`<b>Guests:</b> ${escapeHtml(values.guests ?? 0)}`)
   }
 
   if (values.note?.trim()) {
-    lines.push(`<b>${isEnglish ? 'Comment' : 'Մեկնաբանություն'}:</b> ${escapeHtml(values.note)}`)
+    lines.push(`<b>Comment:</b> ${escapeHtml(values.note)}`)
   }
 
-  lines.push(
-    '',
-    `<i>${escapeHtml(new Date().toLocaleString(isEnglish ? 'en-US' : 'hy-AM'))}</i>`,
-  )
+  lines.push('', `<i>${escapeHtml(new Date().toLocaleString('en-GB'))}</i>`)
 
   return lines.join('\n')
 }
 
-export async function sendRsvp(values, language = 'hy') {
+export async function sendRsvp(values) {
   const side = values.side === 'groom' ? 'groom' : 'bride'
   const token = normalizeToken(TOKENS[side])
   const chatId = String(CHAT_IDS[side] || FALLBACK_CHAT_ID || '').trim()
@@ -93,27 +79,18 @@ export async function sendRsvp(values, language = 'hy') {
     throw new Error(`Missing Telegram configuration: ${missing}`)
   }
 
-  const response = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
+  try {
+    return await axios.post(`https://api.telegram.org/bot${token}/sendMessage`, {
       chat_id: chatId,
-      text: buildMessage(values, side, language),
+      text: buildMessage(values, side),
       parse_mode: 'HTML',
       disable_web_page_preview: true,
-    }),
-  })
-
-  if (!response.ok) {
-    let detail = ''
-    try {
-      const data = await response.json()
-      detail = data?.description ? `: ${data.description}` : ''
-    } catch {
-      // ignore JSON parse errors
+    })
+  } catch (error) {
+    const detail = error?.response?.data?.description
+    if (detail) {
+      throw new Error(`Telegram request failed: ${detail}`)
     }
-    throw new Error(`Telegram request failed${detail}`)
+    throw error
   }
-
-  return response.json()
 }
